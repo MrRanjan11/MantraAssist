@@ -489,7 +489,7 @@ export const statsCountersData = {
       suffix: "+",
       label: "Clinicians supported",
     },
-  ] satisfies StatCounterItem[],
+  ] as StatCounterItem[],
 };
 
 export const howItWorksData = {
@@ -550,7 +550,7 @@ export const caseStudyData = {
       suffix: "k",
       label: "monthly revenue recovered from filled gaps",
     },
-  ] satisfies CaseStudyMetric[],
+  ] as CaseStudyMetric[],
 };
 
 export const faqData = {
@@ -589,7 +589,7 @@ export const faqData = {
       answer:
         "Most practices start with the receptionist or reminders, then add scribe and billing once the team trusts the workflow.",
     },
-  ] satisfies FaqItem[],
+  ] as FaqItem[],
 };
 
 export const demoBookingData = {
