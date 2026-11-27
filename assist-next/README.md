@@ -30,7 +30,6 @@ npm run start    # Serve production build locally
 ```text
 assist-next/
 ├── public/
-│   ├── fonts/                 # Local font files from source export
 │   └── images/                # Logos, section photography, backgrounds, favicons
 ├── src/
 │   ├── app/

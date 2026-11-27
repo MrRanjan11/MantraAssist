@@ -1,17 +1,38 @@
-# Source archive (too large for git)
+# Source archive & raw static exports (not for production repo)
 assist.zip
+htmlfolder/
+source/
 
-# Dependencies & build outputs
+# Dependencies
 node_modules/
-assist-next/node_modules/
-assist-next/.next/
-assist-next/out/
+**/node_modules/
 
-# Local environment secrets
+# Next.js build outputs & generated types
+**/.next/
+**/out/
+**/build/
+**/coverage/
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# Environment & local secrets (keep .env.example)
+.env
 .env.local
-assist-next/.env.local
-assist-next/.env*.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
 
-# OS / Logs
-.DS_Store
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
