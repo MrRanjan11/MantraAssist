@@ -1,0 +1,140 @@
+@import "./variables.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ma-text);
+  background-color: #ffffff;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100000;
+  padding: 12px 20px;
+  background: var(--ma-navy);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  border-radius: 6px;
+  outline: 2px solid var(--ma-cyan);
+}
+
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ma-container {
+  width: 100%;
+  max-width: var(--ma-container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.ma-italic-serif {
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-style: italic;
+}
+
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+  will-change: transform;
+}
+
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.12);
+}
+
+.swiper-marquee .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+/* Scroll to top button matching Astra #ast-scroll-top */
+.ast-scroll-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 99;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--ma-navy);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgb(4 53 112 / 0.25);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+.ast-scroll-top:hover,
+.ast-scroll-top:focus-visible {
+  background-color: var(--ma-cyan);
+  transform: translateY(-2px);
+}
+
+.ast-scroll-top:focus-visible {
+  outline: 2px solid var(--ma-navy);
+  outline-offset: 2px;
+}
+
+.ast-scroll-top svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-lift,
+  .card-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}

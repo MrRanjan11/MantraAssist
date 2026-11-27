@@ -1,0 +1,272 @@
+.section {
+  background-color: #eff6ff;
+  background-image: url("/images/banner-blue-2.png");
+  background-position: top center;
+  background-repeat: repeat-y;
+  background-size: cover;
+  padding: 120px 0 80px;
+}
+
+.inner {
+  max-width: var(--ma-container-max);
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.leftCol {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-right: 6px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2.64px;
+  color: #a7cdff;
+}
+
+.heading {
+  margin: 0 0 32px;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-size: 48px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.05em;
+  letter-spacing: -3.8px;
+  color: #ffffff;
+}
+
+.headingItalic {
+  color: #ffffff;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-style: italic;
+}
+
+.psychImageCard {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.psychImageCard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.35 / 1;
+  object-fit: cover;
+  border-radius: 32px;
+  border: 1px solid #dbeaf3;
+  box-shadow: 0 24px 60px -30px rgba(4, 53, 112, 0.45);
+}
+
+.psychNoteCard {
+  position: absolute;
+  left: 32px;
+  bottom: -20px;
+  width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 10px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -30px rgba(4, 53, 112, 0.45);
+  border: 1px solid #dbeaf3;
+  animation: psychNoteFloat 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes psychNoteFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.psychNoteIcon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #00c0ff 0%, #a7cdff 100%);
+  border-radius: 14px;
+}
+
+.psychNoteIcon svg {
+  width: 20px;
+  height: 20px;
+  stroke: #0b3478;
+}
+
+.psychNoteText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.psychNoteTitle {
+  font-family: var(--font-fraunces), "Fraunces", serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f182b;
+  line-height: 1.4;
+}
+
+.psychNoteSubtitle {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #667488;
+  line-height: 1.4;
+}
+
+.rightCol {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-left: 50px;
+}
+
+.stepRow {
+  padding: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stepRow:last-child {
+  border-bottom: 0;
+}
+
+.stepNum {
+  margin: 0;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-size: 40px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.05em;
+  letter-spacing: -3.8px;
+  color: #a7cdff;
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.05em;
+  color: #ffffff;
+}
+
+.stepDesc {
+  margin: 0;
+  text-align: start;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .leftCol,
+  .rightCol {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+  }
+
+  .rightCol {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 50px 0;
+  }
+
+  .heading {
+    font-size: 46px;
+    line-height: 1.2em;
+    letter-spacing: -2px;
+  }
+
+  .psychImageCard img {
+    border-radius: 24px;
+  }
+
+  .psychNoteCard {
+    left: 18px;
+    right: auto;
+    bottom: -16px;
+    width: calc(100% - 36px);
+    padding: 8px 14px 8px 8px;
+    border-radius: 15px;
+    gap: 9px;
+  }
+
+  .psychNoteIcon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9px;
+  }
+
+  .psychNoteIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .psychNoteTitle {
+    font-size: 12px;
+  }
+
+  .psychNoteSubtitle {
+    font-size: 10px;
+  }
+
+  .stepRow {
+    padding: 20px;
+  }
+
+  .stepNum {
+    font-size: 46px;
+    line-height: 1.2em;
+  }
+
+  .stepTitle {
+    line-height: 1.2em;
+  }
+
+  .stepDesc {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psychNoteCard {
+    animation: none;
+  }
+}

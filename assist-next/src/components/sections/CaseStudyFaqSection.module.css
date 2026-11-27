@@ -1,0 +1,217 @@
+.section {
+  background-color: #eff6ff;
+  background-image: url("/images/banner-blue-bg.png");
+  background-position: top center;
+  background-repeat: repeat-y;
+  background-size: contain;
+  padding: 120px 0 80px;
+}
+
+/* Case Study Card */
+.caseStudyCard {
+  background-color: #ffffff;
+  border: 1px solid #a7cdff;
+  border-radius: 40px;
+  padding: 48px;
+  box-shadow: 0 18px 45px -22px rgba(4, 53, 112, 0.35);
+}
+
+.quoteIcon {
+  color: #a7cdff;
+  margin-bottom: 18px;
+}
+
+.quoteHeading {
+  margin: 0 265px 0 0;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.6em;
+  color: #020817;
+}
+
+.divider {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #d8f1ff;
+  margin: 28px 0 24px;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metricValue {
+  color: #020817;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.metricLabel {
+  margin: 0;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7em;
+  color: #64748b;
+}
+
+/* FAQ Block */
+.faqContainer {
+  max-width: 900px;
+  margin: 80px auto 0;
+}
+
+.faqEyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2.64px;
+  color: #00c0ff;
+}
+
+.faqHeading {
+  margin: 0;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-size: 48px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.05em;
+  letter-spacing: -3.8px;
+  color: #020817;
+}
+
+.faqHeadingItalic {
+  color: #043570;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-style: italic;
+}
+
+.accordion {
+  margin-top: 50px;
+  border-top: 2px solid #d8f1ff;
+  border-bottom: 2px solid #d8f1ff;
+}
+
+.accordionItem {
+  border-bottom: 2px solid #d8f1ff;
+}
+
+.accordionItem:last-child {
+  border-bottom: 0;
+}
+
+.accordionSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px;
+  cursor: pointer;
+  list-style: none;
+  color: #071027;
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
+  user-select: none;
+}
+
+.accordionSummary::-webkit-details-marker {
+  display: none;
+}
+
+.accordionSummary:focus-visible {
+  outline: 2px solid #00c0ff;
+  outline-offset: -2px;
+}
+
+.accordionIcon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  color: #071027;
+}
+
+.accordionIcon svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.accordionBody {
+  padding: 0 22px 24px;
+  margin-top: -8px;
+}
+
+.accordionAnswer {
+  margin: 0 150px 0 0;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6em;
+  color: #64748b;
+}
+
+@media (max-width: 1024px) {
+  .quoteHeading {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 50px 0;
+  }
+
+  .caseStudyCard {
+    padding: 32px;
+  }
+
+  .quoteHeading {
+    font-size: 21px;
+    line-height: 1.5em;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .faqHeading {
+    font-size: 46px;
+    line-height: 1.2em;
+    letter-spacing: -2px;
+  }
+
+  .accordionSummary {
+    padding: 16px;
+    font-size: 18px;
+  }
+
+  .accordionBody {
+    padding: 0 16px 16px;
+    margin-top: 0;
+  }
+
+  .accordionAnswer {
+    margin-right: 0;
+    font-size: 14px;
+  }
+}

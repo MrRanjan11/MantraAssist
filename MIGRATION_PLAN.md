@@ -1,6 +1,8 @@
 # MantraAssist Migration Plan (`htmlfolder/` → `assist-next/`)
 
-> **Phase 1 Audit Status:** Complete (awaiting user approval before Phase 2)  
+> **Phase 1 Audit Status:** Complete  
+> **Phase 2 & 3 Implementation Status:** Complete in `/assist-next`  
+> **Phase 4 Verification Status:** Blocked — Node.js / `npm` is not installed in the current environment (and sandbox has no network access for `npm install`)  
 > **Primary Static Source:** `/home/ravi/Desktop/MantraAssist/htmlfolder/`  
 > **Supplementary JS Source:** `assist.zip` (`mantraassist.com/html/wp-content/litespeed/js/d0386e13995b75e9d02102d5edafe112.js`, referenced by `htmlfolder/index.html`)
 
