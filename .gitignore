@@ -1,0 +1,17 @@
+# Source archive (too large for git)
+assist.zip
+
+# Dependencies & build outputs
+node_modules/
+assist-next/node_modules/
+assist-next/.next/
+assist-next/out/
+
+# Local environment secrets
+.env.local
+assist-next/.env.local
+assist-next/.env*.local
+
+# OS / Logs
+.DS_Store
+*.log
