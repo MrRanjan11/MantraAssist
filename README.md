@@ -1,91 +1,83 @@
-<div align="center">
+# MantraAssist — Next.js App Router Rebuild
 
-<img src="assist-next/public/images/mantra-logo.svg" alt="MantraAssist Logo" width="180" />
-
-# MantraAssist
-
-**AI-powered healthcare staffing & voice agent platform**
-
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-
-[Live Site](#) · [Report Bug](https://github.com/MrRanjan11/MantraAssist/issues) · [Request Feature](https://github.com/MrRanjan11/MantraAssist/issues)
-
-</div>
+Production **Next.js 15 (App Router) + TypeScript** rebuild of the MantraAssist website from the local HTTrack mirror (`mantraassist.com/`), preserving all 174 pages, original styles, typography, and interactive behaviors.
 
 ---
 
-## 📋 Overview
+## Prerequisites
 
-MantraAssist is a production-ready web application for an AI-powered healthcare staffing platform. It showcases a multi-agent network of specialised voice AI agents — credentialing, scheduling, compliance, prior-auth, and more — that help healthcare organisations eliminate manual admin work.
-
-This repository holds the **Next.js 15 App Router** rebuild (`assist-next/`) migrated from the original WordPress/Elementor static export.
-
----
-
-## 🗂 Repository Structure
-
-```
-MantraAssist/
-├── assist-next/        # ✅ Next.js 15 production app (source of truth)
-│   ├── public/
-│   ├── src/
-│   ├── .env.example
-│   ├── CHANGELOG.md
-│   └── README.md       # App-level docs (setup, commands, folder map)
-├── MIGRATION_PLAN.md   # Original WP → Next.js migration notes
-├── .gitattributes
-└── .gitignore
-```
-
-> **`htmlfolder/`** and **`assist.zip`** (the original WordPress export) are intentionally excluded from version control via `.gitignore`.
+- **Node.js** 20+ (`v22.23.5` installed)
+- **npm** 10+ (`10.9.9` installed)
 
 ---
 
-## 🚀 Quick Start
+## Getting Started
 
 ```bash
-# 1. Clone
-git clone https://github.com/MrRanjan11/MantraAssist.git
-cd MantraAssist/assist-next
+# 1. Copy environment template
+cp .env.example .env.local
 
-# 2. Install dependencies
+# 2. Install dependencies (if not already installed)
 npm install
 
-# 3. Configure environment
-cp .env.example .env.local
-# Edit .env.local with your values
-
-# 4. Start dev server
+# 3. Start development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 🛠 Tech Stack
+## Build, Lint & Production Commands
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 15 (App Router) |
-| Language | TypeScript 5 |
-| Styling | CSS Modules + CSS Variables |
-| Fonts | `next/font/google` (Inter, Fraunces, Hind) |
-| Linting | ESLint (Next.js flat config) |
-| Deployment | Vercel-ready |
+```bash
+npm run lint    # ESLint (0 errors/warnings)
+npm run build   # Production build (181 static/SSG routes)
+npm run start   # Serve production build at http://localhost:3000
+```
 
 ---
 
-## 🤝 Contributing
+## Project Structure
 
-1. Fork the repo and create a feature branch (`git checkout -b feat/your-feature`)
-2. Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/)
-3. Open a Pull Request against `main`
+```text
+.
+├── public/
+│   ├── assets/
+│   │   ├── css/               # 85 original stylesheets with rewritten /assets/ URLs
+│   │   ├── js/                # 27 original JS bundles
+│   │   ├── img/               # Images & icons
+│   │   └── fonts/             # Local icon fonts
+│   ├── favicon-150x150.png
+│   └── favicon-300x300.png
+├── src/
+│   ├── app/
+│   │   ├── api/contact/route.ts  # Form POST handler (forwards to CONTACT_API_URL or stubs)
+│   │   ├── [...slug]/page.tsx    # Catch-all SSG route for all 173 sub-pages
+│   │   ├── layout.tsx            # next/font/google + global metadata & favicons
+│   │   ├── page.tsx              # Homepage (/)
+│   │   ├── not-found.tsx         # 404 page
+│   │   ├── sitemap.ts            # Dynamic XML sitemap (/sitemap.xml)
+│   │   └── robots.ts             # Dynamic robots.txt (/robots.txt)
+│   ├── components/
+│   │   └── MirrorPageClient.tsx  # Client interactions: nav, counters, forms, SPA links
+│   ├── data/
+│   │   ├── pages/                # 174 extracted page JSON payloads
+│   │   └── routeManifest.json    # Route -> metadata manifest
+│   └── lib/
+│       └── pages.ts              # Typed page loader & Metadata builder
+├── docs/
+│   ├── SITE_INVENTORY.md         # Mirror crawl & route map
+│   ├── STUBS.md                  # Form & external integration stubs
+│   └── QA_REPORT.md              # Build, route, and verification report
+├── .env.example
+├── next.config.ts
+└── tsconfig.json
+```
 
 ---
 
-## 📄 License
+## Deployment
 
-Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
+- **Vercel:** Connect repository and deploy with default Next.js preset (`npm run build`). Set `NEXT_PUBLIC_SITE_URL` and `CONTACT_API_URL` in Project Environment Variables.
+- **Self-Hosted Node.js:** Run `npm run build && npm run start` behind Nginx/Caddy.

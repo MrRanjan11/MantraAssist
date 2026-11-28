@@ -1,0 +1,146 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-inter), var(--font-roboto), sans-serif;
+}
+
+/* Desktop Elementor nav dropdowns (replaces SmartMenus JS) */
+.elementor-nav-menu--main .menu-item-has-children {
+  position: relative;
+}
+
+.elementor-nav-menu--main .menu-item-has-children > .sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  z-index: 99999;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.elementor-nav-menu--main .menu-item-has-children:hover > .sub-menu,
+.elementor-nav-menu--main .menu-item-has-children:focus-within > .sub-menu,
+.elementor-nav-menu--main .menu-item-has-children.is-open > .sub-menu {
+  display: block;
+}
+
+/* Disable transition/animation on header menu items when selecting options */
+.elementor-134 .elementor-nav-menu--main .elementor-item,
+.elementor-134 .elementor-nav-menu--main .elementor-item::before,
+.elementor-134 .elementor-nav-menu--main .elementor-item::after,
+.elementor-134 .elementor-nav-menu--dropdown a,
+.elementor-134 .elementor-nav-menu--dropdown .sub-menu {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* intl-tel-input phone flag selector */
+.iti.iti--allow-dropdown {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.iti.iti--allow-dropdown input[type="tel"] {
+  padding-left: 52px !important;
+  width: 100%;
+}
+
+.iti__country-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1px;
+  z-index: 4;
+}
+
+.iti button.iti__selected-country {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 100% !important;
+  padding: 0 8px 0 10px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.iti button.iti__selected-country:hover,
+.iti button.iti__selected-country:focus {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.iti__flag {
+  display: inline-block !important;
+  width: 16px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+  background-image: url("/assets/img/flags.webp");
+  background-repeat: no-repeat;
+  background-size: 3904px 12px;
+}
+
+.iti__arrow {
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid #555;
+  flex-shrink: 0;
+}
+
+.iti__dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 99999;
+  width: 280px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.iti__country-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+}
+
+.iti__country {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 10px !important;
+  cursor: pointer;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  color: #1e293b !important;
+  margin: 0 !important;
+}
+
+.iti__country:hover {
+  background-color: #f1f5f9;
+}
+
+.iti__dial-code {
+  color: #64748b;
+  font-size: 12px;
+}
