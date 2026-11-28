@@ -385,7 +385,12 @@ function triggerPing(el: HTMLElement | null) {
   el.classList.add("is-ping");
 }
 
-export function initMantraNetwork(wrap: HTMLElement): () => void {
+export function initMantraNetwork(target: HTMLElement): () => void {
+  const wrap = target.classList.contains("mn-wrap")
+    ? target
+    : target.querySelector<HTMLElement>(".mn-wrap");
+  if (!wrap) return () => {};
+
   const stage = wrap.querySelector<HTMLElement>(".mantra-network");
   const busEl = wrap.querySelector<SVGPathElement>(".mn-bus");
   const lineLayer = wrap.querySelector<SVGGElement>(".mn-lines");
