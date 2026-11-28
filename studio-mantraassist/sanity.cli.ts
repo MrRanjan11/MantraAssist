@@ -6,4 +6,7 @@ export default defineCliConfig({
     dataset: 'production',
   },
   studioHost: 'mantraassist',
+  deployment: {
+    appId: 'vua33jhly72xt7tc999zofi9',
+  },
 })
