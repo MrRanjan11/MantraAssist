@@ -5,4 +5,5 @@ export default defineCliConfig({
     projectId: 'eu4lo2e5',
     dataset: 'production',
   },
+  studioHost: 'mantraassist',
 })
