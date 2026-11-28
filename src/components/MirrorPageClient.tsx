@@ -15,6 +15,31 @@ import { initMantraNetwork } from "@/lib/mantraNetwork";
 
 const routeStylesheets = routeStylesheetsData as Record<string, string[]>;
 
+function startTopProgressBar() {
+  if (typeof document === "undefined") return;
+  let bar = document.getElementById("mantra-top-progress");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "mantra-top-progress";
+    document.body.appendChild(bar);
+  }
+  bar.classList.remove("is-loaded");
+  void bar.offsetWidth;
+  bar.classList.add("is-loading");
+}
+
+function completeTopProgressBar() {
+  if (typeof document === "undefined") return;
+  const bar = document.getElementById("mantra-top-progress");
+  if (bar) {
+    bar.classList.remove("is-loading");
+    bar.classList.add("is-loaded");
+    setTimeout(() => {
+      bar.remove();
+    }, 400);
+  }
+}
+
 interface MirrorPageClientProps {
   bodyClass: string;
   bodyHtml: string;
@@ -80,6 +105,7 @@ export function MirrorPageClient({
 
   // Attach interactive behaviors: nav toggles, carousels, Mantra Network, accordions, tabs, counters, forms, scroll-to-top, SPA links
   useEffect(() => {
+    completeTopProgressBar();
     const root = containerRef.current;
     if (!root) return;
 
@@ -201,7 +227,11 @@ export function MirrorPageClient({
     const scrollBtn = root.querySelector<HTMLElement>("#ast-scroll-top");
     if (scrollBtn) {
       const onScroll = () => {
-        scrollBtn.style.display = window.scrollY > 300 ? "block" : "none";
+        if (window.scrollY > 300) {
+          scrollBtn.classList.add("is-visible");
+        } else {
+          scrollBtn.classList.remove("is-visible");
+        }
       };
       const onClick = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -213,6 +243,21 @@ export function MirrorPageClient({
         window.removeEventListener("scroll", onScroll);
         scrollBtn.removeEventListener("click", onClick);
       });
+    }
+
+    // Sticky Glassmorphic Header on Scroll
+    const header = root.querySelector<HTMLElement>("header.elementor-134");
+    if (header) {
+      const onScrollHeader = () => {
+        if (window.scrollY > 60) {
+          header.classList.add("header-scrolled");
+        } else {
+          header.classList.remove("header-scrolled");
+        }
+      };
+      onScrollHeader();
+      window.addEventListener("scroll", onScrollHeader, { passive: true });
+      cleanups.push(() => window.removeEventListener("scroll", onScrollHeader));
     }
 
     // 4. Animated counters (.elementor-counter-number) with delimiter support
@@ -675,6 +720,7 @@ export function MirrorPageClient({
       ) {
         return;
       }
+      startTopProgressBar();
       e.preventDefault();
       closeAllDesktop();
       const normalized = href === "/" ? "/" : `/${href.replace(/^\/+|\/+$/g, "")}`;

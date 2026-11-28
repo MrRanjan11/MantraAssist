@@ -21,6 +21,7 @@ const eslintConfig = [
       "mantraassist.com/**",
       "assist-next/**",
       "public/**",
+      "studio-mantraassist/**",
     ],
   },
 ];

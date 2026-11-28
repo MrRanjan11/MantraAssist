@@ -9,6 +9,10 @@ mantraassist.com/
 node_modules/
 **/node_modules/
 assist-next/
+studio-mantraassist/dist/
+studio-mantraassist/.sanity/
+.agents/
+skills-lock.json
 
 # Next.js build outputs & generated types
 **/.next/

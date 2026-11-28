@@ -6,10 +6,15 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "studio": "npm run dev --prefix studio-mantraassist",
+    "studio:build": "npm run build --prefix studio-mantraassist",
+    "studio:typegen": "npm run typegen --prefix studio-mantraassist"
   },
   "dependencies": {
+    "@sanity/image-url": "^2.2.0",
     "next": "15.5.29",
+    "next-sanity": "^11.6.13",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "swiper": "^14.5.0"

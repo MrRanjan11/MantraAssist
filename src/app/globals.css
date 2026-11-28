@@ -26,6 +26,17 @@ header.elementor-134,
   position: relative !important;
   z-index: 9999 !important;
   background-color: transparent !important;
+  transition: background-color 220ms ease, backdrop-filter 220ms ease, box-shadow 220ms ease !important;
+}
+
+header.elementor-134.header-scrolled {
+  position: sticky !important;
+  top: 0 !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
 }
 
 .elementor-134 .elementor-element.elementor-element-5912cdb {
@@ -247,6 +258,127 @@ button.elementor-button:active,
 .iti__dial-code {
   color: #64748b;
   font-size: 12px;
+}
+
+/* Top Loading Progress Bar (Linear/Vercel style) */
+#mantra-top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 999999;
+  background: linear-gradient(90deg, #00C0FF 0%, #0b4f8a 100%);
+  box-shadow: 0 0 10px rgba(0, 192, 255, 0.6);
+  pointer-events: none;
+  transition: width 250ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease;
+}
+
+#mantra-top-progress.is-loading {
+  width: 80%;
+  transition: width 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#mantra-top-progress.is-loaded {
+  width: 100%;
+  opacity: 0;
+  transition: width 150ms ease-out, opacity 250ms ease-out 100ms;
+}
+
+/* Scroll-to-top FAB Animation */
+#ast-scroll-top {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.88);
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), transform 220ms cubic-bezier(0.23, 1, 0.32, 1), visibility 220ms ease !important;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+#ast-scroll-top.is-visible {
+  display: block !important;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+#ast-scroll-top:hover {
+  transform: translateY(-3px) scale(1.06) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16) !important;
+}
+
+#ast-scroll-top:active {
+  transform: scale(0.94) translateY(0) !important;
+}
+
+/* Continuous Marquee Stream */
+.elementor-widget-image-carousel .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+/* Smooth Accordions & FAQ disclosures */
+details.e-n-accordion-item > .e-n-accordion-item-content {
+  animation: accordionDown 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+@keyframes accordionDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.elementor-accordion .elementor-tab-content {
+  transition: all 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+details.e-n-accordion-item summary {
+  transition: color 160ms ease, background-color 160ms ease !important;
+  cursor: pointer;
+}
+
+details.e-n-accordion-item summary:hover {
+  color: #0b4f8a;
+}
+
+/* Form Inputs & Focus Rings */
+.gform_wrapper input[type="text"],
+.gform_wrapper input[type="email"],
+.gform_wrapper input[type="tel"],
+.gform_wrapper input[type="url"],
+.gform_wrapper textarea,
+.gform_wrapper select {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  transition: border-color 160ms ease, box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.gform_wrapper input[type="text"]:focus,
+.gform_wrapper input[type="email"]:focus,
+.gform_wrapper input[type="tel"]:focus,
+.gform_wrapper input[type="url"]:focus,
+.gform_wrapper textarea:focus,
+.gform_wrapper select:focus {
+  border-color: #00C0FF !important;
+  box-shadow: 0 0 0 3px rgba(0, 192, 255, 0.22) !important;
+  outline: none !important;
+}
+
+/* Feature Cards & Box Hover Micro-Interactions */
+.elementor-element:has(> .elementor-widget-container > .elementor-icon-box-wrapper),
+.elementor-element:has(> .elementor-widget-container > .elementor-image-box-wrapper) {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms ease !important;
+}
+
+.elementor-element:has(> .elementor-widget-container > .elementor-icon-box-wrapper):hover,
+.elementor-element:has(> .elementor-widget-container > .elementor-image-box-wrapper):hover {
+  transform: translateY(-2px);
 }
 
 /* Suppress menu link animations during page transitions */
