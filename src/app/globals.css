@@ -140,3 +140,13 @@ body {
   color: #64748b;
   font-size: 12px;
 }
+
+/* Suppress menu link animations during page transitions */
+.elementor-134 .elementor-nav-menu--main .elementor-item,
+.elementor-134 .elementor-nav-menu--main .elementor-item::before,
+.elementor-134 .elementor-nav-menu--main .elementor-item::after,
+.elementor-134 .elementor-nav-menu--dropdown a,
+.elementor-134 .elementor-nav-menu--dropdown .sub-menu {
+  transition: none !important;
+  animation: none !important;
+}

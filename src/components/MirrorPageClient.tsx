@@ -57,13 +57,23 @@ export function MirrorPageClient({
 
   // Sync original WordPress/Elementor body classes onto document.body before paint
   useLayoutEffect(() => {
-    if (!bodyClass) return;
-    const classes = bodyClass.split(/\s+/).filter(Boolean);
-    document.body.classList.add(...classes);
-    return () => {
-      document.body.classList.remove(...classes);
-    };
+    if (bodyClass) {
+      document.body.className = bodyClass;
+    }
   }, [bodyClass]);
+
+  // Ensure all page stylesheets are in <head> and remain cached to prevent FOUC on client navigation
+  useLayoutEffect(() => {
+    stylesheets.forEach((href) => {
+      if (!document.querySelector(`link[data-mirror-css="${href}"]`)) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        link.setAttribute("data-mirror-css", href);
+        document.head.appendChild(link);
+      }
+    });
+  }, [stylesheets]);
 
   // Attach interactive behaviors: nav toggles, carousels, Mantra Network, accordions, tabs, counters, forms, scroll-to-top, SPA links
   useEffect(() => {
@@ -664,10 +674,33 @@ export function MirrorPageClient({
       }
       e.preventDefault();
       closeAllDesktop();
+      window.scrollTo(0, 0);
       router.push(href);
     };
+
+    const onRootMouseOver = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest("a");
+      if (!target) return;
+      const href = target.getAttribute("href");
+      if (
+        href &&
+        !href.startsWith("#") &&
+        !href.startsWith("http://") &&
+        !href.startsWith("https://") &&
+        !href.startsWith("mailto:") &&
+        !href.startsWith("tel:") &&
+        target.getAttribute("target") !== "_blank"
+      ) {
+        router.prefetch(href);
+      }
+    };
+
     root.addEventListener("click", onRootClick);
-    cleanups.push(() => root.removeEventListener("click", onRootClick));
+    root.addEventListener("mouseover", onRootMouseOver, { passive: true });
+    cleanups.push(() => {
+      root.removeEventListener("click", onRootClick);
+      root.removeEventListener("mouseover", onRootMouseOver);
+    });
 
     return () => {
       cleanups.forEach((fn) => fn());
@@ -677,7 +710,7 @@ export function MirrorPageClient({
   return (
     <>
       {stylesheets.map((href) => (
-        <link key={href} rel="stylesheet" href={href} />
+        <link key={href} rel="stylesheet" href={href} data-mirror-css={href} />
       ))}
       {jsonLd.map((schema, idx) => (
         <script
