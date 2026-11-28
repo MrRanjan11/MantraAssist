@@ -3,6 +3,7 @@ import {
   Inter,
   Fraunces,
   Hind,
+  Nunito,
   Roboto,
   Roboto_Slab,
   Open_Sans,
@@ -25,6 +26,13 @@ const hind = Hind({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-hind",
+  display: "swap",
+});
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["300", "400", "600", "700"],
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -69,10 +77,17 @@ export default function RootLayout({
   return (
     <html
       lang="en-US"
-      className={`${inter.variable} ${fraunces.variable} ${hind.variable} ${roboto.variable} ${robotoSlab.variable} ${openSans.variable}`}
+      className={`${inter.variable} ${fraunces.variable} ${hind.variable} ${nunito.variable} ${roboto.variable} ${robotoSlab.variable} ${openSans.variable}`}
     >
       <head>
-        {/* Persist header CSS across route transitions so the header never flashes */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Hind:wght@300;400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:wght@300;400;600;700&family=Open+Sans:wght@300..800&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/assets/css/post-134.css" />
       </head>
       <body>{children}</body>

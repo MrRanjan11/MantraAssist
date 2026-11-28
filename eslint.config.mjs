@@ -19,6 +19,7 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
       "mantraassist.com/**",
+      "assist-next/**",
       "public/**",
     ],
   },

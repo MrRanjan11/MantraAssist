@@ -8,6 +8,7 @@ mantraassist.com/
 # Dependencies
 node_modules/
 **/node_modules/
+assist-next/
 
 # Next.js build outputs & generated types
 **/.next/

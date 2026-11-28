@@ -1,19 +1,49 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Swiper from "swiper";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import {
   DEFAULT_COUNTRY_ISO2,
   PHONE_COUNTRIES,
   validatePhoneForCountry,
   type PhoneCountry,
 } from "@/lib/phoneCountries";
+import { initMantraNetwork } from "@/lib/mantraNetwork";
 
 interface MirrorPageClientProps {
   bodyClass: string;
   bodyHtml: string;
   stylesheets: string[];
   jsonLd: string[];
+}
+
+interface ElementorCarouselSettings {
+  slides_to_show?: string | number;
+  slides_to_show_tablet?: string | number;
+  slides_to_show_mobile?: string | number;
+  navigation?: string;
+  image_spacing_custom?: { size?: number | string };
+  image_spacing_custom_tablet?: { size?: number | string };
+  image_spacing_custom_mobile?: { size?: number | string };
+  autoplay_speed?: number | string;
+  speed?: number | string;
+  autoplay?: string;
+  infinite?: string;
+  pause_on_hover?: string;
+}
+
+interface ElementorAccordionSettings {
+  max_items_expended?: string;
+}
+
+function formatWithDelimiter(value: number, decimals: number, delimiter: string): string {
+  const fixed = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+  if (!delimiter) return fixed;
+  const [intPart, decPart] = fixed.split(".");
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, delimiter);
+  return decPart !== undefined ? `${grouped}.${decPart}` : grouped;
 }
 
 export function MirrorPageClient({
@@ -25,8 +55,8 @@ export function MirrorPageClient({
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Sync original WordPress/Elementor body classes onto document.body
-  useEffect(() => {
+  // Sync original WordPress/Elementor body classes onto document.body before paint
+  useLayoutEffect(() => {
     if (!bodyClass) return;
     const classes = bodyClass.split(/\s+/).filter(Boolean);
     document.body.classList.add(...classes);
@@ -35,27 +65,54 @@ export function MirrorPageClient({
     };
   }, [bodyClass]);
 
-  // Attach interactive behaviors: nav toggles, counters, forms, scroll-to-top, SPA links
+  // Attach interactive behaviors: nav toggles, carousels, Mantra Network, accordions, tabs, counters, forms, scroll-to-top, SPA links
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
 
     const cleanups: Array<() => void> = [];
 
+    // Safe Gravity Forms inline onclick shim (original markup calls gform.submission.handleButtonClick)
+    const win = window as unknown as {
+      gform?: { submission?: { handleButtonClick?: (el: HTMLElement) => void } };
+    };
+    win.gform = win.gform || {
+      submission: {
+        handleButtonClick: () => {},
+      },
+    };
+
     // 1. Mobile hamburger menu toggles
     const toggles = root.querySelectorAll<HTMLElement>(".elementor-menu-toggle");
     toggles.forEach((toggle) => {
-      const onClick = () => {
+      const syncMenuToggle = () => {
         const isActive = toggle.classList.toggle("elementor-active");
         toggle.setAttribute("aria-expanded", String(isActive));
-        const dropdown = toggle.nextElementSibling;
+        const dropdown = toggle.nextElementSibling as HTMLElement | null;
         if (dropdown && dropdown.classList.contains("elementor-nav-menu--dropdown")) {
           dropdown.setAttribute("aria-hidden", String(!isActive));
-          (dropdown as HTMLElement).style.display = isActive ? "block" : "";
+          if (isActive) {
+            dropdown.style.display = "block";
+            dropdown.style.setProperty("--menu-height", `${dropdown.scrollHeight}px`);
+          } else {
+            dropdown.style.display = "";
+            dropdown.style.removeProperty("--menu-height");
+          }
+        }
+      };
+      const onClick = () => syncMenuToggle();
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          syncMenuToggle();
         }
       };
       toggle.addEventListener("click", onClick);
-      cleanups.push(() => toggle.removeEventListener("click", onClick));
+      toggle.addEventListener("keydown", onKeyDown);
+      cleanups.push(() => {
+        toggle.removeEventListener("click", onClick);
+        toggle.removeEventListener("keydown", onKeyDown);
+      });
     });
 
     // 2. Desktop & Mobile dropdown parent toggles
@@ -116,6 +173,10 @@ export function MirrorPageClient({
             const open = sub.style.display === "block";
             sub.style.display = open ? "none" : "block";
             link.setAttribute("aria-expanded", String(!open));
+            const dropdown = link.closest<HTMLElement>(".elementor-nav-menu--dropdown");
+            if (dropdown) {
+              dropdown.style.setProperty("--menu-height", `${dropdown.scrollHeight}px`);
+            }
           }
         }
       };
@@ -141,7 +202,7 @@ export function MirrorPageClient({
       });
     }
 
-    // 4. Animated counters (.elementor-counter-number)
+    // 4. Animated counters (.elementor-counter-number) with delimiter support
     const counters = root.querySelectorAll<HTMLElement>(".elementor-counter-number");
     if (counters.length > 0 && "IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
@@ -151,17 +212,17 @@ export function MirrorPageClient({
             const el = entry.target as HTMLElement;
             if (el.dataset.animated === "1") return;
             el.dataset.animated = "1";
-            const toVal = parseFloat(el.dataset.toValue || el.textContent || "0");
+            const toRaw = el.dataset.toValue || el.textContent || "0";
+            const toVal = parseFloat(toRaw);
             const fromVal = parseFloat(el.dataset.fromValue || "0");
             const duration = parseInt(el.dataset.duration || "1500", 10);
-            const decimals = (el.dataset.toValue || "").includes(".")
-              ? (el.dataset.toValue || "").split(".")[1].length
-              : 0;
+            const delimiter = el.dataset.delimiter || "";
+            const decimals = toRaw.includes(".") ? toRaw.split(".")[1].length : 0;
             const start = performance.now();
             const step = (now: number) => {
               const progress = Math.min((now - start) / duration, 1);
               const val = fromVal + (toVal - fromVal) * progress;
-              el.textContent = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+              el.textContent = formatWithDelimiter(val, decimals, delimiter);
               if (progress < 1) requestAnimationFrame(step);
             };
             requestAnimationFrame(step);
@@ -173,7 +234,227 @@ export function MirrorPageClient({
       cleanups.push(() => observer.disconnect());
     }
 
-    // 5. Phone country flag selector (intl-tel-input UI) & Gravity Forms submission
+    // 5. Elementor Image Carousels (.elementor-widget-image-carousel .swiper)
+    const carouselWidgets = root.querySelectorAll<HTMLElement>(".elementor-widget-image-carousel");
+    carouselWidgets.forEach((widget) => {
+      const swiperEl = widget.querySelector<HTMLElement>(".elementor-image-carousel-wrapper.swiper");
+      const wrapperEl = swiperEl?.querySelector<HTMLElement>(".swiper-wrapper");
+      if (!swiperEl || !wrapperEl) return;
+
+      let settings: ElementorCarouselSettings = {};
+      const rawSettings = widget.dataset.settings;
+      if (rawSettings) {
+        try {
+          settings = JSON.parse(rawSettings) as ElementorCarouselSettings;
+        } catch {
+          settings = {};
+        }
+      }
+
+      const slidesDesktop = Math.max(1, Number(settings.slides_to_show) || 3);
+      const slidesTablet = Math.max(1, Number(settings.slides_to_show_tablet) || slidesDesktop);
+      const slidesMobile = Math.max(1, Number(settings.slides_to_show_mobile) || 2);
+      const spacingDesktop = Number(settings.image_spacing_custom?.size) || 0;
+      const spacingTablet = Number(settings.image_spacing_custom_tablet?.size) || spacingDesktop;
+      const spacingMobile = Number(settings.image_spacing_custom_mobile?.size) || spacingDesktop;
+      const speed = Number(settings.speed) || 500;
+      const isAutoplay = settings.autoplay !== "no";
+      const delay = settings.autoplay_speed !== undefined ? Number(settings.autoplay_speed) : 3000;
+      const isInfinite = settings.infinite !== "no";
+      const pauseOnHover = settings.pause_on_hover === "yes";
+
+      // Swiper loop requires more slides than slidesPerView (ideally >= 2x) for smooth continuous marquee
+      const originalSlides = Array.from(wrapperEl.children).filter((el) =>
+        el.classList.contains("swiper-slide"),
+      );
+      const clonedNodes: Element[] = [];
+      if (isInfinite && originalSlides.length > 0 && originalSlides.length < slidesDesktop * 2) {
+        const copiesNeeded = Math.ceil((slidesDesktop * 2) / originalSlides.length) - 1;
+        for (let c = 0; c < copiesNeeded; c++) {
+          originalSlides.forEach((slide) => {
+            const clone = slide.cloneNode(true) as HTMLElement;
+            clone.setAttribute("data-mantra-clone", "1");
+            wrapperEl.appendChild(clone);
+            clonedNodes.push(clone);
+          });
+        }
+      }
+
+      const prevEl = swiperEl.querySelector<HTMLElement>(".elementor-swiper-button-prev");
+      const nextEl = swiperEl.querySelector<HTMLElement>(".elementor-swiper-button-next");
+      const paginationEl = swiperEl.querySelector<HTMLElement>(".swiper-pagination");
+
+      const swiperInstance = new Swiper(swiperEl, {
+        modules: [Autoplay, Navigation, Pagination],
+        loop: isInfinite,
+        speed,
+        allowTouchMove: true,
+        slidesPerView: slidesMobile,
+        spaceBetween: spacingMobile,
+        breakpoints: {
+          768: {
+            slidesPerView: slidesTablet,
+            spaceBetween: spacingTablet,
+          },
+          1025: {
+            slidesPerView: slidesDesktop,
+            spaceBetween: spacingDesktop,
+          },
+        },
+        autoplay: isAutoplay
+          ? {
+              delay: Number.isFinite(delay) ? delay : 3000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: pauseOnHover,
+            }
+          : false,
+        navigation:
+          prevEl && nextEl
+            ? {
+                prevEl,
+                nextEl,
+              }
+            : false,
+        pagination: paginationEl
+          ? {
+              el: paginationEl,
+              clickable: true,
+            }
+          : false,
+      });
+
+      cleanups.push(() => {
+        swiperInstance.destroy(true, true);
+        clonedNodes.forEach((n) => n.remove());
+      });
+    });
+
+    // 6. Mantra Agent Network interactive diagram (.mn-wrap)
+    const networkWraps = root.querySelectorAll<HTMLElement>(".mn-wrap");
+    networkWraps.forEach((wrap) => {
+      cleanups.push(initMantraNetwork(wrap));
+    });
+
+    // 7. Elementor Nested Accordion (.e-n-accordion) single-open & keyboard nav
+    const nestedAccordions = root.querySelectorAll<HTMLElement>(".elementor-widget-n-accordion");
+    nestedAccordions.forEach((widget) => {
+      const acc = widget.querySelector<HTMLElement>(".e-n-accordion");
+      if (!acc) return;
+
+      let settings: ElementorAccordionSettings = {};
+      if (widget.dataset.settings) {
+        try {
+          settings = JSON.parse(widget.dataset.settings) as ElementorAccordionSettings;
+        } catch {
+          settings = {};
+        }
+      }
+      const singleExpand = settings.max_items_expended === "one";
+      const items = Array.from(
+        acc.querySelectorAll<HTMLDetailsElement>(":scope > details.e-n-accordion-item"),
+      );
+
+      items.forEach((details, idx) => {
+        const summary = details.querySelector<HTMLElement>(":scope > summary");
+        const onToggle = () => {
+          if (singleExpand && details.open) {
+            items.forEach((other) => {
+              if (other !== details && other.open) {
+                other.open = false;
+              }
+            });
+          }
+        };
+        const onSummaryKeyDown = (e: KeyboardEvent) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            const nextSummary = items[(idx + 1) % items.length]?.querySelector<HTMLElement>(
+              ":scope > summary",
+            );
+            nextSummary?.focus();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            const prevSummary = items[
+              (idx - 1 + items.length) % items.length
+            ]?.querySelector<HTMLElement>(":scope > summary");
+            prevSummary?.focus();
+          } else if (e.key === "Escape") {
+            details.open = false;
+          }
+        };
+
+        details.addEventListener("toggle", onToggle);
+        summary?.addEventListener("keydown", onSummaryKeyDown);
+        cleanups.push(() => {
+          details.removeEventListener("toggle", onToggle);
+          summary?.removeEventListener("keydown", onSummaryKeyDown);
+        });
+      });
+    });
+
+    // 8. Classic Elementor Accordion (.elementor-accordion)
+    const classicAccordions = root.querySelectorAll<HTMLElement>(".elementor-accordion");
+    classicAccordions.forEach((acc) => {
+      const items = Array.from(acc.querySelectorAll<HTMLElement>(":scope > .elementor-accordion-item"));
+      items.forEach((item) => {
+        const title = item.querySelector<HTMLElement>(":scope > .elementor-tab-title");
+        const content = item.querySelector<HTMLElement>(":scope > .elementor-tab-content");
+        if (!title || !content) return;
+
+        const onClick = (e: Event) => {
+          e.preventDefault();
+          const isActive = title.classList.contains("elementor-active");
+          items.forEach((other) => {
+            const ot = other.querySelector<HTMLElement>(":scope > .elementor-tab-title");
+            const oc = other.querySelector<HTMLElement>(":scope > .elementor-tab-content");
+            ot?.classList.remove("elementor-active");
+            ot?.setAttribute("aria-expanded", "false");
+            if (oc) {
+              oc.classList.remove("elementor-active");
+              oc.style.display = "none";
+            }
+          });
+          if (!isActive) {
+            title.classList.add("elementor-active");
+            title.setAttribute("aria-expanded", "true");
+            content.classList.add("elementor-active");
+            content.style.display = "block";
+          }
+        };
+
+        title.addEventListener("click", onClick);
+        cleanups.push(() => title.removeEventListener("click", onClick));
+      });
+    });
+
+    // 9. Elementor Nested Tabs (.e-n-tabs)
+    const nestedTabs = root.querySelectorAll<HTMLElement>(".e-n-tabs");
+    nestedTabs.forEach((tabsEl) => {
+      const triggers = Array.from(
+        tabsEl.querySelectorAll<HTMLButtonElement>(":scope > .e-n-tabs-heading > .e-n-tab-title"),
+      );
+      const panels = Array.from(
+        tabsEl.querySelectorAll<HTMLElement>(":scope > .e-n-tabs-content > .e-con"),
+      );
+      triggers.forEach((btn, idx) => {
+        const onClick = () => {
+          triggers.forEach((t, i) => {
+            const active = i === idx;
+            t.setAttribute("aria-selected", String(active));
+            t.setAttribute("tabindex", active ? "0" : "-1");
+          });
+          panels.forEach((p, i) => {
+            const active = i === idx;
+            p.classList.toggle("e-active", active);
+            p.style.display = active ? "" : "none";
+          });
+        };
+        btn.addEventListener("click", onClick);
+        cleanups.push(() => btn.removeEventListener("click", onClick));
+      });
+    });
+
+    // 10. Phone country flag selector (intl-tel-input UI) & Gravity Forms submission
     const phoneCountryMap = new WeakMap<HTMLInputElement, PhoneCountry>();
     const telInputs = root.querySelectorAll<HTMLInputElement>(
       '.ginput_container_phone input[type="tel"]',
@@ -284,9 +565,9 @@ export function MirrorPageClient({
     forms.forEach((form) => {
       const onSubmit = async (e: Event) => {
         e.preventDefault();
-        const required = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
-          '[aria-required="true"]',
-        );
+        const required = form.querySelectorAll<
+          HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >('[aria-required="true"]');
         const missing: string[] = [];
         required.forEach((field) => {
           if (!field.value.trim()) {
@@ -315,7 +596,6 @@ export function MirrorPageClient({
           return;
         }
 
-        // Country-specific phone validation
         const formTel = form.querySelector<HTMLInputElement>(
           '.ginput_container_phone input[type="tel"]',
         );
@@ -366,7 +646,7 @@ export function MirrorPageClient({
       cleanups.push(() => form.removeEventListener("submit", onSubmit));
     });
 
-    // 6. Client-side SPA routing for internal links
+    // 11. Client-side SPA routing for internal links
     const onRootClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest("a");
       if (!target) return;
