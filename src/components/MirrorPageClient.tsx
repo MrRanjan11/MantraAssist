@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import routeStylesheetsData from "@/data/routeStylesheets.json";
 import Swiper from "swiper";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import {
@@ -11,6 +12,8 @@ import {
   type PhoneCountry,
 } from "@/lib/phoneCountries";
 import { initMantraNetwork } from "@/lib/mantraNetwork";
+
+const routeStylesheets = routeStylesheetsData as Record<string, string[]>;
 
 interface MirrorPageClientProps {
   bodyClass: string;
@@ -674,6 +677,19 @@ export function MirrorPageClient({
       }
       e.preventDefault();
       closeAllDesktop();
+      const normalized = href === "/" ? "/" : `/${href.replace(/^\/+|\/+$/g, "")}`;
+      const cssList = routeStylesheets[normalized];
+      if (cssList) {
+        cssList.forEach((cssHref) => {
+          if (!document.querySelector(`link[rel="stylesheet"][data-mirror-css="${cssHref}"]`)) {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = cssHref;
+            link.setAttribute("data-mirror-css", cssHref);
+            document.head.appendChild(link);
+          }
+        });
+      }
       window.scrollTo(0, 0);
       router.push(href);
     };
@@ -692,6 +708,20 @@ export function MirrorPageClient({
         target.getAttribute("target") !== "_blank"
       ) {
         router.prefetch(href);
+        const normalized = href === "/" ? "/" : `/${href.replace(/^\/+|\/+$/g, "")}`;
+        const cssList = routeStylesheets[normalized];
+        if (cssList) {
+          cssList.forEach((cssHref) => {
+            if (!document.querySelector(`link[data-mirror-css="${cssHref}"]`)) {
+              const link = document.createElement("link");
+              link.rel = "prefetch";
+              link.as = "style";
+              link.href = cssHref;
+              link.setAttribute("data-mirror-css", cssHref);
+              document.head.appendChild(link);
+            }
+          });
+        }
       }
     };
 
@@ -721,6 +751,7 @@ export function MirrorPageClient({
       ))}
       <div
         ref={containerRef}
+        className="mantra-page-root"
         dangerouslySetInnerHTML={{ __html: bodyHtml }}
       />
     </>

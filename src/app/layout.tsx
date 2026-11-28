@@ -89,6 +89,9 @@ export default function RootLayout({
         />
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/assets/css/post-134.css" />
+        {/* Core Astra, Elementor, and Kit-6 base theme framework (prevents unstyled flash / jitter across all page switches) */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/assets/css/f958c1b9dbe721fffd94ab0b83a46da9e5eb.css" />
       </head>
       <body>{children}</body>
     </html>

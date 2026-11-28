@@ -13,26 +13,134 @@ body {
   font-family: "Inter", var(--font-inter), "Roboto", var(--font-roboto), sans-serif;
 }
 
-/* Desktop Elementor nav dropdowns (replaces SmartMenus JS) */
+/* Global Image Safety Constraint */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Core Header & Logo Stability (Prevents unstyled header / huge logo flash) */
+header.elementor-134,
+.elementor-134 {
+  width: 100% !important;
+  position: relative !important;
+  z-index: 9999 !important;
+  background-color: #ffffff !important;
+}
+
+.elementor-134 .elementor-element.elementor-element-5912cdb {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  max-width: 1300px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.elementor-134 .elementor-element.elementor-element-c1ea985 {
+  flex: 0 0 200px !important;
+  max-width: 200px !important;
+  width: 200px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.elementor-134 .elementor-element.elementor-element-b44370d,
+.elementor-134 .elementor-widget-image {
+  max-width: 190px !important;
+  width: 100% !important;
+  display: inline-block !important;
+}
+
+.elementor-134 .elementor-element.elementor-element-b44370d img,
+.elementor-134 .elementor-widget-image img,
+header.elementor-134 img[src*="logo"],
+header img[src*="logo"] {
+  max-width: 185px !important;
+  width: 185px !important;
+  height: auto !important;
+  aspect-ratio: 500 / 81 !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Desktop Elementor nav dropdowns (smooth Emil Kowalski animation) */
 .elementor-nav-menu--main .menu-item-has-children {
   position: relative;
 }
 
 .elementor-nav-menu--main .menu-item-has-children > .sub-menu {
-  display: none;
+  display: block !important;
   position: absolute;
   top: 100%;
   left: 0;
   min-width: 240px;
   z-index: 99999;
   background-color: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1), visibility 180ms ease !important;
 }
 
 .elementor-nav-menu--main .menu-item-has-children:hover > .sub-menu,
 .elementor-nav-menu--main .menu-item-has-children:focus-within > .sub-menu,
 .elementor-nav-menu--main .menu-item-has-children.is-open > .sub-menu {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.elementor-nav-menu--main .sub-menu li a {
+  transition: background-color 140ms ease-out, color 140ms ease-out, padding-left 140ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.elementor-nav-menu--main .sub-menu li a:hover {
+  background-color: #f0f7ff !important;
+  color: #0b4f8a !important;
+  padding-left: 20px !important;
+}
+
+/* Responsive button & CTA micro-interactions */
+.elementor-button,
+a.elementor-button,
+button.elementor-button,
+.gform_button {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease-out, background-color 160ms ease-out !important;
+}
+
+.elementor-button:hover,
+a.elementor-button:hover,
+button.elementor-button:hover,
+.gform_button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(11, 79, 138, 0.2);
+}
+
+.elementor-button:active,
+a.elementor-button:active,
+button.elementor-button:active,
+.gform_button:active {
+  transform: scale(0.97) translateY(0) !important;
+}
+
+/* Subtle Page Mount Entrance (Emil: subtle 0.94 to 1 without white flash) */
+.mantra-page-root {
+  animation: mantraPageEntrance 200ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes mantraPageEntrance {
+  0% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 /* Mobile menu dropdown visibility when toggled active */
