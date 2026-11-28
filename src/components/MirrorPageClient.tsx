@@ -8,6 +8,7 @@ import {
   validatePhoneForCountry,
   type PhoneCountry,
 } from "@/lib/phoneCountries";
+import { initMantraNetwork } from "@/lib/mantraNetwork";
 
 interface MirrorPageClientProps {
   bodyClass: string;
@@ -388,6 +389,9 @@ export function MirrorPageClient({
     };
     root.addEventListener("click", onRootClick);
     cleanups.push(() => root.removeEventListener("click", onRootClick));
+
+    // 7. Mantra Network hero widget (responsive scaling, SVG connections, collaborators, autoplay)
+    cleanups.push(initMantraNetwork(root));
 
     return () => {
       cleanups.forEach((fn) => fn());
