@@ -50,7 +50,7 @@ export async function generateMetadata({
     };
   }
 
-  const doc = await fetchSanityDocumentBySegments(slug);
+  const doc = await fetchSanityDocumentBySegments(slug, { stega: false });
   if (!doc) return {};
 
   const title = `${doc.title || doc.name || "MantraAssist"} | MantraAssist`;

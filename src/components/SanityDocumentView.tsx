@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { PortableText, type PortableTextComponents } from "next-sanity";
+import {
+  PortableText,
+  stegaClean,
+  type PortableTextComponents,
+} from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import styles from "./SanityPage.module.css";
 
@@ -179,7 +183,7 @@ export function SanityDocumentView({ doc }: { doc: SanityDocumentData }) {
     (doc._type === "career" && doc.department
       ? `${doc.department} • Open Role`
       : doc._type === "integration" && doc.status
-        ? `Integration Status: ${doc.status.toUpperCase()}`
+        ? `Integration Status: ${stegaClean(doc.status).toUpperCase()}`
         : typeMeta.label);
 
   const heroImageUrl = doc.mainImage?.asset
@@ -272,7 +276,7 @@ export function SanityDocumentView({ doc }: { doc: SanityDocumentData }) {
           {doc._type === "career" && (
             <div className={styles.ctaGroup}>
               <Link
-                href={doc.applyUrl || "/apply-now"}
+                href={stegaClean(doc.applyUrl) || "/apply-now"}
                 className={styles.primaryBtn}
               >
                 Apply for This Role

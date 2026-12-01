@@ -36,6 +36,7 @@ export function parseSanitySlugParams(slugSegments: string[]): {
 
 export async function fetchSanityDocumentBySegments(
   slugSegments: string[],
+  options?: { stega?: boolean },
 ): Promise<SanityDocumentData | null> {
   const { fullSlug, leafSlug, expectedType } =
     parseSanitySlugParams(slugSegments);
@@ -44,6 +45,7 @@ export async function fetchSanityDocumentBySegments(
   const { data } = await sanityFetch({
     query: SANITY_DOCUMENT_BY_SLUG_QUERY,
     params: { fullSlug, leafSlug, expectedType },
+    stega: options?.stega,
   });
 
   return (data as SanityDocumentData | null) ?? null;

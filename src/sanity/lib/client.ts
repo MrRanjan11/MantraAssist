@@ -5,4 +5,9 @@ export const client = createClient({
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   apiVersion: '2026-02-01',
   useCdn: true,
+  stega: {
+    studioUrl:
+      process.env.NEXT_PUBLIC_SANITY_STUDIO_URL ||
+      'https://mantraassist.sanity.studio',
+  },
 })
