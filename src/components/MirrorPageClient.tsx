@@ -45,6 +45,7 @@ interface MirrorPageClientProps {
   bodyHtml: string;
   stylesheets: string[];
   jsonLd: string[];
+  topSection?: React.ReactNode;
 }
 
 interface ElementorCarouselSettings {
@@ -79,6 +80,7 @@ export function MirrorPageClient({
   bodyHtml,
   stylesheets,
   jsonLd,
+  topSection,
 }: MirrorPageClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -783,6 +785,8 @@ export function MirrorPageClient({
     };
   }, [bodyHtml, router]);
 
+  const headerEndIdx = topSection ? bodyHtml.indexOf("</header>") : -1;
+
   return (
     <>
       {stylesheets.map((href) => (
@@ -795,11 +799,27 @@ export function MirrorPageClient({
           dangerouslySetInnerHTML={{ __html: schema }}
         />
       ))}
-      <div
-        ref={containerRef}
-        className="mantra-page-root"
-        dangerouslySetInnerHTML={{ __html: bodyHtml }}
-      />
+      {headerEndIdx !== -1 ? (
+        <div ref={containerRef} className="mantra-page-root">
+          <div
+            dangerouslySetInnerHTML={{
+              __html: bodyHtml.slice(0, headerEndIdx + 9),
+            }}
+          />
+          {topSection}
+          <div
+            dangerouslySetInnerHTML={{
+              __html: bodyHtml.slice(headerEndIdx + 9),
+            }}
+          />
+        </div>
+      ) : (
+        <div
+          ref={containerRef}
+          className="mantra-page-root"
+          dangerouslySetInnerHTML={{ __html: bodyHtml }}
+        />
+      )}
     </>
   );
 }

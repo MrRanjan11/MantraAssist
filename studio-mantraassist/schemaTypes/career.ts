@@ -13,6 +13,15 @@ export const career = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'slug',
+      type: 'slug',
+      options: {
+        source: 'title',
+        maxLength: 96,
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: 'department',
       type: 'string',
       description: 'e.g. Engineering, AI Research, Clinical Operations, Sales',
