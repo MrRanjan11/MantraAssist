@@ -786,6 +786,50 @@ export function MirrorPageClient({
   }, [bodyHtml, router]);
 
   const headerEndIdx = topSection ? bodyHtml.indexOf("</header>") : -1;
+  const pageTag = '<div\nclass="hfeed site" id="page">';
+  const pageTagAlt = '<div class="hfeed site" id="page">';
+  const pageStartIdx =
+    headerEndIdx !== -1
+      ? bodyHtml.indexOf("<header")
+      : -1;
+  const pageWrapperIdx =
+    headerEndIdx !== -1
+      ? Math.max(bodyHtml.indexOf(pageTag), bodyHtml.indexOf(pageTagAlt))
+      : -1;
+
+  if (headerEndIdx !== -1 && pageStartIdx !== -1) {
+    const preHeaderHtml =
+      pageWrapperIdx !== -1 && pageWrapperIdx < pageStartIdx
+        ? bodyHtml.slice(0, pageWrapperIdx)
+        : bodyHtml.slice(0, pageStartIdx);
+    const headerHtml = bodyHtml.slice(pageStartIdx, headerEndIdx + 9);
+    const afterHeaderHtml = bodyHtml.slice(headerEndIdx + 9);
+
+    return (
+      <>
+        {stylesheets.map((href) => (
+          <link key={href} rel="stylesheet" href={href} data-mirror-css={href} />
+        ))}
+        {jsonLd.map((schema, idx) => (
+          <script
+            key={idx}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: schema }}
+          />
+        ))}
+        <div ref={containerRef} className="mantra-page-root">
+          {preHeaderHtml && (
+            <div dangerouslySetInnerHTML={{ __html: preHeaderHtml }} />
+          )}
+          <div className="hfeed site" id="page">
+            <div dangerouslySetInnerHTML={{ __html: headerHtml }} />
+            {topSection}
+            <div dangerouslySetInnerHTML={{ __html: afterHeaderHtml }} />
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
@@ -799,27 +843,11 @@ export function MirrorPageClient({
           dangerouslySetInnerHTML={{ __html: schema }}
         />
       ))}
-      {headerEndIdx !== -1 ? (
-        <div ref={containerRef} className="mantra-page-root">
-          <div
-            dangerouslySetInnerHTML={{
-              __html: bodyHtml.slice(0, headerEndIdx + 9),
-            }}
-          />
-          {topSection}
-          <div
-            dangerouslySetInnerHTML={{
-              __html: bodyHtml.slice(headerEndIdx + 9),
-            }}
-          />
-        </div>
-      ) : (
-        <div
-          ref={containerRef}
-          className="mantra-page-root"
-          dangerouslySetInnerHTML={{ __html: bodyHtml }}
-        />
-      )}
+      <div
+        ref={containerRef}
+        className="mantra-page-root"
+        dangerouslySetInnerHTML={{ __html: bodyHtml }}
+      />
     </>
   );
 }
